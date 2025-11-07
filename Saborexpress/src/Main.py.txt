@@ -1,0 +1,96 @@
+# =========================================================
+# Projeto: Rota Inteligente - Sabor Express
+# Autor: Arthur Maciel
+# Data: 07/11/2025
+# Descrição: Sistema para otimizar entregas usando IA (A* + K-Means)
+# =========================================================
+
+import networkx as nx
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+import numpy as np
+
+# =========================================================
+# PARTE 1 - CONSTRUÇÃO DO MAPA (GRAFO)
+# =========================================================
+
+# Criando o grafo representando os pontos da cidade
+cidade = nx.Graph()
+
+# Lista de locais (nós)
+pontos = ["Central", "Zona Norte", "Zona Sul", "Zona Leste", "Zona Oeste"]
+cidade.add_nodes_from(pontos)
+
+# Conexões entre os locais (ruas) com distâncias em km
+rotas = [
+    ("Central", "Zona Norte", 2),
+    ("Central", "Zona Leste", 4),
+    ("Zona Norte", "Zona Sul", 3),
+    ("Zona Norte", "Zona Oeste", 2),
+    ("Zona Leste", "Zona Oeste", 3)
+]
+cidade.add_weighted_edges_from(rotas)
+
+# Gerando layout e desenhando o grafo
+layout = nx.spring_layout(cidade, seed=42)
+nx.draw(
+    cidade, layout, with_labels=True,
+    node_color='skyblue', node_size=1800, font_size=10, font_weight='bold'
+)
+rotas_texto = nx.get_edge_attributes(cidade, 'weight')
+nx.draw_networkx_edge_labels(cidade, layout, edge_labels=rotas_texto)
+plt.title("Mapa de Entregas - Rota Inteligente", fontsize=12, fontweight='bold')
+plt.savefig("../docs/mapa_rotas.png")
+plt.show()
+
+# =========================================================
+# PARTE 2 - BUSCA PELA MELHOR ROTA (ALGORITMO A*)
+# =========================================================
+print("\n🚚 Melhor Caminho entre os Pontos (A*)\n")
+
+origem = "Central"
+destino = "Zona Sul"
+
+melhor_caminho = nx.astar_path(cidade, origem, destino, weight='weight')
+dist_total = nx.path_weight(cidade, melhor_caminho, weight='weight')
+
+print(f"Melhor caminho: {' → '.join(melhor_caminho)}")
+print(f"Distância total percorrida: {dist_total:.1f} km")
+
+# =========================================================
+# PARTE 3 - AGRUPAMENTO DE ENTREGAS (K-MEANS)
+# =========================================================
+print("\n📦 Agrupando pontos de entrega com K-Means\n")
+
+# Coordenadas fictícias (X, Y)
+coordenadas = np.array([
+    [1, 3],   # Central
+    [2, 5],   # Zona Norte
+    [3, 6],   # Zona Sul
+    [4, 2],   # Zona Leste
+    [5, 3]    # Zona Oeste
+])
+
+# Número de grupos (ex: entregadores)
+entregadores = 2
+
+modelo_kmeans = KMeans(n_clusters=entregadores, n_init=10, random_state=42)
+modelo_kmeans.fit(coordenadas)
+grupos = modelo_kmeans.labels_
+
+# Exibindo o resultado
+for ponto, grupo in zip(pontos, grupos):
+    print(f"{ponto:<12} → Grupo {grupo}")
+
+# Visualizando agrupamento
+plt.figure()
+plt.scatter(coordenadas[:, 0], coordenadas[:, 1], c=grupos, cmap='viridis', s=100)
+centros = modelo_kmeans.cluster_centers_
+plt.scatter(centros[:, 0], centros[:, 1], c='red', marker='X', s=200, label='Centro do Grupo')
+plt.legend()
+plt.title("Clusters de Entregas - Sabor Express", fontsize=12, fontweight='bold')
+plt.xlabel("Coordenada X")
+plt.ylabel("Coordenada Y")
+plt.grid(True, linestyle='--', alpha=0.4)
+plt.savefig("../docs/entregas_clusters.png")
+plt.show()

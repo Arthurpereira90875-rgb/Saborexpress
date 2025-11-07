@@ -1,0 +1,18 @@
+Instale o Python (versão 3.8 ou superior).
+
+Instale as bibliotecas necessárias:
+
+pip install networkx matplotlib scikit-learn numpy
+
+
+Acesse a pasta do código:
+
+cd src
+python main.py
+
+
+Resultados:
+
+Os gráficos serão exibidos na tela e salvos em /docs.
+
+O arquivo datapontos.csv contém os dados de exemplo usados no projeto.

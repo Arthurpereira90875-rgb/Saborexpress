@@ -1,0 +1,143 @@
+🚴‍♀️ Sabor Express – Sistema Inteligente para Otimização de Entregas
+🧩 1. Contexto e Desafio
+
+A empresa Sabor Express atua no setor de entregas de refeições na região central da cidade.
+Durante os horários de maior movimento (principalmente no almoço e jantar), a gestão das entregas se torna caótica:
+os motoboys escolhem as rotas por conta própria, com base apenas na experiência, sem apoio de nenhum sistema de otimização.
+
+Esse método manual resulta em:
+
+Entregas atrasadas;
+
+Desperdício de tempo e combustível;
+
+Clientes insatisfeitos;
+
+E baixa eficiência operacional.
+
+Com isso, a direção da empresa percebeu a necessidade de aplicar Inteligência Artificial (IA) para tornar as rotas mais rápidas, econômicas e bem organizadas.
+A proposta desenvolvida busca automatizar o processo de decisão, sugerindo as melhores rotas e agrupando pedidos próximos.
+
+🎯 2. Propósitos do Projeto
+
+O objetivo central é melhorar a eficiência logística da Sabor Express.
+Para isso, o sistema foi projetado para:
+
+Determinar automaticamente o menor caminho entre pontos de entrega;
+
+Agrupar pedidos próximos usando algoritmos de aprendizado de máquina;
+
+Reduzir o tempo e o custo das entregas;
+
+Melhorar a produtividade e a satisfação de clientes e entregadores.
+
+⚙️ 3. Estratégia de Solução
+
+A cidade foi transformada em uma representação matemática chamada grafo, onde:
+
+Cada nó (vértice) simboliza um ponto de entrega ou bairro;
+
+Cada aresta (linha) representa uma rua;
+
+E cada peso indica a distância ou o tempo entre os locais.
+
+A partir dessa estrutura, dois tipos de algoritmos de IA foram aplicados:
+
+Algoritmos de Busca de Caminhos
+Responsáveis por encontrar a rota mais curta (A*, BFS e DFS).
+
+Algoritmo de Agrupamento (Clustering)
+Utilizado para dividir os pedidos em zonas de entrega próximas (K-Means).
+
+🧠 4. Técnicas e Algoritmos Utilizados
+🔹 Algoritmo A* (A-Estrela)
+
+O A* é um método de busca que combina o custo real do caminho percorrido com uma estimativa inteligente da distância restante (heurística).
+Isso o torna mais eficiente do que outros algoritmos tradicionais, como o BFS.
+
+🧭 Aplicação prática: encontrar o trajeto mais rápido entre o restaurante e o cliente, considerando distâncias e custos.
+
+🔹 BFS (Busca em Largura)
+
+O BFS percorre o grafo nível por nível, explorando primeiro todos os caminhos mais curtos em número de passos.
+Embora não leve em conta as distâncias reais, é útil para comparar a eficiência de outros algoritmos como o A*.
+
+🔹 DFS (Busca em Profundidade)
+
+O DFS segue cada caminho até o final antes de voltar e tentar outro.
+Ele é menos eficiente para encontrar rotas curtas, mas pode ser usado para testar e mapear todas as rotas possíveis da cidade.
+
+🔹 K-Means (Agrupamento de Entregas)
+
+O K-Means é um algoritmo de aprendizado não supervisionado que identifica grupos de pontos próximos (clusters).
+Cada cluster representa uma zona de entrega, podendo ser atribuída a um entregador.
+
+📦 Exemplo: com 20 pedidos espalhados, o algoritmo pode separá-los em 2 grupos de 10 entregas próximos entre si.
+
+🗺️ 5. Representação em Grafo
+
+A cidade foi modelada como um grafo ponderado, no qual:
+
+Cada nó indica um ponto (restaurante ou bairro);
+
+As conexões (arestas) têm pesos correspondentes às distâncias.
+
+Exemplo simplificado de conexões:
+
+Restaurante ----(2 km)---- Bairro A ----(3 km)---- Bairro B
+      \                           \
+      (4 km)                       (2 km)
+        \                           \
+         ---- Bairro C ----(3 km)---- Bairro D
+
+
+O algoritmo A* encontra o menor caminho entre os pontos do grafo,
+enquanto o K-Means divide as entregas em grupos otimizados.
+
+💡 O grafo pode ser gerado com bibliotecas Python como networkx e matplotlib, exibindo visualmente as rotas e conexões.
+
+📈 6. Resultados Obtidos
+✅ Principais Observações
+
+O A* gerou rotas curtas e eficientes.
+
+O K-Means agrupou entregas próximas, equilibrando o trabalho entre os entregadores.
+
+Houve redução de tempo e custo em comparação ao processo manual.
+
+⚡ Eficiência Computacional
+
+O A* é mais rápido que outros algoritmos porque utiliza uma heurística direcionada para chegar ao destino.
+
+O K-Means é simples e veloz, sendo ideal para aplicações com muitos pedidos.
+
+⚠️ Pontos a Melhorar
+
+O modelo não leva em conta o trânsito em tempo real.
+
+O K-Means pode gerar grupos desbalanceados se os pedidos estiverem muito concentrados em uma área.
+
+O grafo precisa ser atualizado periodicamente com alterações nas vias da cidade.
+
+🚀 7. Possíveis Aperfeiçoamentos
+
+Para versões futuras, o sistema pode ser expandido com:
+
+Integração com APIs de mapas (Google Maps, Waze) para usar dados de tráfego em tempo real;
+
+Implementação de algoritmos de roteirização avançada (como o Vehicle Routing Problem – VRP);
+
+Criação de uma interface interativa para que os entregadores visualizem rotas e zonas no mapa;
+
+Consideração de fatores externos como chuvas, obras e horários de pico.
+
+👨‍💻 8. Conclusão
+
+O projeto Sabor Express – Rota Inteligente demonstra como o uso de Inteligência Artificial aplicada a grafos pode transformar a logística de entregas.
+Com o uso dos algoritmos A* e K-Means, foi possível otimizar rotas, reduzir custos e aumentar a eficiência geral das operações.
+
+Essa solução mostra que a IA é uma aliada poderosa na tomada de decisões para empresas de delivery, trazendo resultados reais e mensuráveis no dia a dia.
+
+📌 Autor: Arthur Maciel
+📅 Data: 07 de Novembro de 2025
+🎓 Projeto: Sabor Express – Otimização Inteligente de Rotas e Entregas
